@@ -4,22 +4,17 @@ import Link from "next/link";
 import { formatAlbumDate, localized, type Album } from "@/lib/album-types";
 import { asset } from "@/lib/asset";
 import { useLanguage } from "./LanguageProvider";
+import { SectionHeading } from "./SectionHeading";
 
 // Event albums: one card per event, each linking to its own page with all photos.
 export function GallerySection({ albums }: { albums: Album[] }) {
   const { t, lang } = useLanguage();
 
   return (
-    <section id="gallery" className="relative px-4 pt-40 pb-16 sm:px-12">
+    <section id="gallery" className="relative px-4 py-24 sm:px-12 lg:py-32">
 
       <div className="mx-auto max-w-6xl">
-        <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.3em] text-amber-glow uppercase">
-          <span className="size-1.5 rounded-full bg-amber-glow [animation:pulse-dot_2.4s_ease-in-out_infinite]" />
-          {t.gallery.kicker}
-        </p>
-        <h2 className="mt-4 font-display text-4xl leading-[1.05] font-bold tracking-tight text-cream sm:text-6xl">
-          {t.gallery.title} <span className="text-glow font-serif text-[1.12em] font-semibold italic">{t.gallery.accent}</span>
-        </h2>
+        <SectionHeading kicker={t.gallery.kicker} title={t.gallery.title} accent={t.gallery.accent} />
 
         {albums.length === 0 ? (
           <p className="mt-10 text-cream/60">{t.gallery.empty}</p>
@@ -34,7 +29,8 @@ export function GallerySection({ albums }: { albums: Album[] }) {
                     // Static export names dynamic-route prefetch files differently than the router requests them,
                     // so prefetching only produces 404s; the album still loads instantly on click.
                     prefetch={false}
-                    className="group relative flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-3xl border border-white/10 focus-visible:outline-2 focus-visible:outline-amber-glow"
+                    data-tilt
+                    className="group relative flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-lg border border-white/10 focus-visible:outline-2 focus-visible:outline-crimson"
                   >
                     <img
                       src={album.cover && asset(album.cover)}
@@ -43,14 +39,14 @@ export function GallerySection({ albums }: { albums: Album[] }) {
                       className="absolute inset-0 size-full object-cover transition duration-700 ease-out group-hover:scale-105 group-hover:saturate-125"
                     />
                     <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
-                    <span className="absolute inset-0 rounded-3xl opacity-0 shadow-[inset_0_0_0_1px_rgb(242_180_90/0.6),inset_0_0_50px_rgb(242_180_90/0.25)] transition-opacity group-hover:opacity-100" />
+                    <span className="absolute inset-0 rounded-lg opacity-0 shadow-[inset_0_0_0_1px_rgb(229_53_56/0.6),inset_0_0_50px_rgb(229_53_56/0.25)] transition-opacity group-hover:opacity-100" />
 
-                    <span className="absolute top-4 right-4 rounded-full bg-black/45 px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-cream/90 uppercase backdrop-blur">
+                    <span className="absolute top-4 right-4 rounded-full bg-black/45 px-3 py-1.5 font-label text-[10px] tracking-[0.2em] text-cream/90 uppercase backdrop-blur">
                       {album.photos.length} {t.gallery.photos}
                     </span>
 
                     <span className="relative p-6">
-                      <span className="font-mono text-[10px] tracking-[0.25em] text-amber-glow uppercase">
+                      <span className="font-label text-[10px] tracking-[0.25em] text-crimson uppercase">
                         {formatAlbumDate(album.date, lang)}
                       </span>
                       <span className={`mt-2 block font-display font-bold text-cream ${i === 0 ? "text-3xl sm:text-4xl" : "text-2xl"}`}>
@@ -59,7 +55,7 @@ export function GallerySection({ albums }: { albums: Album[] }) {
                       {i === 0 && (
                         <span className="mt-2 line-clamp-2 block max-w-lg text-cream/70">{localized(album, "description", lang)}</span>
                       )}
-                      <span className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-cream/80 uppercase transition group-hover:text-amber-glow">
+                      <span className="mt-4 inline-flex items-center gap-2 font-label text-[11px] tracking-[0.2em] text-cream/80 uppercase transition group-hover:text-crimson">
                         {t.gallery.view} <span className="transition-transform group-hover:translate-x-1">→</span>
                       </span>
                     </span>

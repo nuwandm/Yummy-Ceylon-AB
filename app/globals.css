@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-amber-glow: #f2b45a;
-  --color-ember: #ff8a3d;
-  --color-cream: #f6ead8;
-  --color-teal-glow: #7fe3d4;
-  --color-charcoal: #0c0907;
-  --font-display: "Syne", system-ui, sans-serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --color-crimson: #e5383b;
+  --color-ruby: #b0102a;
+  --color-cream: #f7ebe6;
+  --color-blush: #ff9b8f;
+  --color-ink: #0a0607;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-script: "Caveat", cursive;
+  --font-label: "Nunito", system-ui, sans-serif;
+  --font-sans: "Nunito", system-ui, sans-serif;
 }
 
 html {
-  background: var(--color-charcoal);
+  background: var(--color-ink);
   color: var(--color-cream);
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
@@ -33,42 +34,303 @@ body {
 }
 
 ::selection {
-  background: rgb(242 180 90 / 0.35);
+  background: rgb(229 53 56 / 0.35);
 }
 
-/* Frosted panel with a faint warm rim light. */
-.glass {
-  background: linear-gradient(135deg, rgb(28 18 12 / 0.55), rgb(12 9 7 / 0.35));
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  border: 1px solid rgb(255 220 180 / 0.12);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.06),
-    0 24px 60px -24px rgb(0 0 0 / 0.7),
-    0 0 50px -18px rgb(242 180 90 / 0.35);
-}
-
-/* A live blur over the animating canvas is re-rendered every frame — the main source of scroll
-   jank on phones and tablets. There, use denser glass with no blur; it reads almost the same. */
-@media (hover: none), (max-width: 1023px) {
+/* Component classes live in the components layer so Tailwind utilities (hidden, flex…) can override them. */
+@layer components {
+  /* Solid card with a hairline border; the class name is kept from the earlier frosted look. */
   .glass {
-    background: linear-gradient(135deg, rgb(26 17 11 / 0.84), rgb(12 9 7 / 0.76));
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+    background: linear-gradient(160deg, rgb(24 12 13), rgb(13 8 9));
+    border: 1px solid rgb(255 190 190 / 0.09);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.04),
+      0 24px 60px -30px rgb(0 0 0 / 0.8);
   }
-  /* Without blur, the header and its menu need to be opaque or content reads through them. */
-  .glass.glass-solid {
-    background: linear-gradient(135deg, rgb(22 15 10), rgb(12 9 7));
+
+  /* Classic square buttons; a colour fill sweeps in from the left on hover. */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.95rem 1.75rem;
+    border: 1px solid var(--color-crimson);
+    border-radius: 2px;
+    font-family: var(--font-label);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      color 0.45s,
+      border-color 0.45s,
+      box-shadow 0.3s,
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn:hover::before,
+  .btn:focus-visible::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .btn-primary {
+    background: var(--color-crimson);
+    color: #fff;
+  }
+  .btn-primary::before {
+    background: var(--color-cream);
+  }
+  .btn-primary:hover,
+  .btn-primary:focus-visible {
+    color: var(--color-ink);
+    border-color: var(--color-cream);
+  }
+  .btn-outline {
+    color: var(--color-cream);
+    border-color: rgb(247 235 230 / 0.3);
+  }
+  /* Only a faint tint on hover, so it never looks like the solid primary button beside it. */
+  .btn-outline::before {
+    background: rgb(229 56 59 / 0.12);
+  }
+  .btn-outline:hover,
+  .btn-outline:focus-visible {
+    color: var(--color-blush);
+    border-color: var(--color-crimson);
+  }
+
+  /* Nav links: a hairline grows from the centre. */
+  .nav-link {
+    position: relative;
+    padding: 0.35rem 0;
+    transition: color 0.3s;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--color-crimson);
+    transform: scaleX(0);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-link:hover {
+    color: var(--color-cream);
+  }
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Kicker set between two hairlines. */
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    width: 2.5rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-crimson));
+  }
+  .ornament::after {
+    background: linear-gradient(90deg, var(--color-crimson), transparent);
+  }
+
+  /* Small diamond on a hairline, under headings. */
+  .divider {
+    display: block;
+    position: relative;
+    width: 8rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(229 56 59 / 0.6), transparent);
+  }
+  .divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    background: var(--color-crimson);
+    transform: translate(-50%, -50%) rotate(45deg);
+    box-shadow: 0 0 10px rgb(229 56 59 / 0.7);
+  }
+
+  /* Outlined display type (marquee, chapter numbers). */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(229 56 59 / 0.55);
+  }
+
+  /* Dish-name band. */
+  .marquee-track {
+    animation: marquee 45s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  .marquee .text-outline:hover {
+    color: var(--color-crimson);
+  }
+
+  /* Fade-up on page load. */
+  .reveal {
+    animation: reveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 
-/* Warm gradient for the italic accent words. */
+/* Mouse hover effects (skipped on touch, where :hover sticks after a tap). */
+@media (hover: hover) and (pointer: fine) {
+  /* Cards tilt toward the mouse (--rx/--ry from HoverEffects), lift and pick up a red rim. */
+  .glass:not(.rounded-full),
+  .tile,
+  [data-tilt] {
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.35s,
+      box-shadow 0.35s;
+  }
+  .glass:not(.no-lift):not(.rounded-full):hover,
+  .tile:hover,
+  [data-tilt]:hover {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
+    border-color: rgb(229 56 59 / 0.45);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.06),
+      0 34px 70px -26px rgb(0 0 0 / 0.85),
+      0 0 70px -14px rgb(229 56 59 / 0.6);
+  }
+
+  /* Spotlight under the mouse, plus a rim light that runs along the border toward it. */
+  .fx-tilt {
+    position: relative;
+  }
+  .fx-tilt::before,
+  .fx-tilt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .fx-tilt::after {
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(255 110 100 / 0.16), transparent 45%);
+    mix-blend-mode: screen;
+  }
+  .fx-tilt::before {
+    padding: 1px;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(255 130 120 / 0.95), transparent 65%);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  .fx-tilt:hover::before,
+  .fx-tilt:hover::after {
+    opacity: 1;
+  }
+
+  /* Pill buttons are pulled toward the mouse (--tx/--ty) and glow. */
+  a.rounded-full,
+  button.rounded-full {
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s,
+      background-color 0.25s,
+      border-color 0.25s,
+      color 0.25s;
+  }
+  a.rounded-full:hover,
+  button.rounded-full:hover {
+    transform: translate(var(--tx, 0px), calc(var(--ty, 0px) - 2px));
+    box-shadow:
+      0 10px 30px -8px rgb(229 56 59 / 0.8),
+      0 0 0 1px rgb(229 56 59 / 0.35);
+  }
+  a.rounded-full:active,
+  button.rounded-full:active {
+    transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(0.94);
+  }
+
+  /* Square buttons are magnetic too, with a softer glow. */
+  .btn:hover {
+    transform: translate(var(--tx, 0px), calc(var(--ty, 0px) - 2px));
+    box-shadow: 0 14px 34px -14px rgb(229 56 59 / 0.85);
+  }
+  .btn:active {
+    transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(0.96);
+  }
+
+  /* Inline text links get a red underline that draws in from the left. */
+  .link-underline {
+    background: linear-gradient(var(--color-crimson), var(--color-crimson)) left bottom / 0 1px no-repeat;
+    transition:
+      background-size 0.3s ease,
+      color 0.3s;
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+
+  /* Accent words shimmer when their heading is hovered. */
+  :is(h1, h2):hover .text-glow {
+    background-position: 100% 0;
+  }
+
+  /* Soft red light behind the content, following the mouse. */
+  .fx-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -10;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgb(229 56 59 / 0.14), transparent 65%);
+    opacity: 0;
+    will-change: transform;
+    transition: opacity 0.5s;
+  }
+}
+
+/* Touch screens have no mouse to follow. */
+@media not ((hover: hover) and (pointer: fine)) {
+  .fx-glow {
+    display: none;
+  }
+}
+
+/* Warm gradient for the accent words; sized double so it can shimmer across on hover. */
 .text-glow {
-  background: linear-gradient(100deg, #ffd9a0, var(--color-amber-glow) 45%, var(--color-ember));
+  background: linear-gradient(100deg, #ff9a8a, var(--color-crimson) 25%, var(--color-ruby) 50%, var(--color-crimson) 75%, #ff9a8a) 0 0 / 200% auto;
+  transition: background-position 1.2s cubic-bezier(0.22, 1, 0.36, 1);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 18px rgb(255 138 61 / 0.35));
+  filter: drop-shadow(0 0 18px rgb(229 56 59 / 0.35));
 }
 
 @keyframes ember-rise {
@@ -85,21 +347,28 @@ body {
   }
 }
 
-@keyframes scroll-line {
-  0% {
-    transform: scaleY(0);
-    transform-origin: top;
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
   }
-  50% {
-    transform: scaleY(1);
-    transform-origin: top;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
   }
-  51% {
-    transform-origin: bottom;
+}
+
+@keyframes seal-spin {
+  to {
+    transform: rotate(360deg);
   }
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
+}
+
+@keyframes glow-drift {
+  to {
+    transform: translate3d(12vmax, 8vmax, 0) scale(1.15);
   }
 }
 

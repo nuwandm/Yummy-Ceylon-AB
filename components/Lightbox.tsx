@@ -50,11 +50,11 @@ export function Lightbox({ photos, index, onChange }: LightboxProps) {
         <img
           src={photo.src}
           alt={photo.alt}
-          className="max-h-[78vh] w-auto rounded-2xl border border-white/10 shadow-[0_0_80px_-20px_rgb(242_180_90/0.5)]"
+          className="max-h-[78vh] w-auto rounded-md border border-white/10 shadow-[0_0_80px_-20px_rgb(229_53_56/0.5)]"
         />
-        <figcaption className="mt-4 flex items-center justify-between gap-4 font-mono text-xs tracking-[0.2em] text-cream/75 uppercase">
+        <figcaption className="mt-4 flex items-center justify-between gap-4 font-label text-xs tracking-[0.2em] text-cream/75 uppercase">
           <span>
-            <span className="text-amber-glow">
+            <span className="text-crimson">
               {pad(index + 1)}/{pad(photos.length)}
             </span>
             {photo.alt && <> · {photo.alt}</>}
@@ -69,7 +69,7 @@ export function Lightbox({ photos, index, onChange }: LightboxProps) {
                 type="button"
                 aria-label={b.label}
                 onClick={() => step(b.dir)}
-                className="grid size-10 place-items-center rounded-full border border-white/20 text-cream transition hover:border-amber-glow hover:text-amber-glow"
+                className="grid size-10 place-items-center rounded-full border border-white/20 text-cream transition hover:border-crimson hover:text-crimson"
               >
                 {b.icon}
               </button>
@@ -78,7 +78,7 @@ export function Lightbox({ photos, index, onChange }: LightboxProps) {
               type="button"
               aria-label={t.gallery.close}
               onClick={close}
-              className="grid size-10 place-items-center rounded-full bg-amber-glow text-charcoal transition hover:bg-cream"
+              className="grid size-10 place-items-center rounded-full bg-crimson text-ink transition hover:bg-cream"
             >
               ✕
             </button>

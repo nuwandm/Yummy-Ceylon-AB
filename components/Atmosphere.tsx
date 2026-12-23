@@ -1,4 +1,4 @@
-// Cozy overlays above the frames: vignette, film grain and slowly rising embers.
+// Cozy overlays above the backdrop: vignette, film grain and slowly rising embers.
 
 const EMBER_COUNT = 26;
 
@@ -28,9 +28,9 @@ export function Atmosphere() {
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
       <div
         className="absolute inset-0"
-        style={{ background: "radial-gradient(ellipse at 60% 45%, transparent 45%, rgb(8 5 3 / 0.75) 100%)" }}
+        style={{ background: "radial-gradient(ellipse at 60% 45%, transparent 45%, rgb(5 3 3 / 0.75) 100%)" }}
       />
-      {/* Grain blends over the moving canvas every frame; skip it on phones. */}
+      {/* Grain is a full-screen blend layer; skip it on phones. */}
       <div className="absolute inset-0 hidden opacity-[0.07] mix-blend-overlay md:block" style={{ backgroundImage: GRAIN }} />
       {embers.map((e, i) => (
         <span
@@ -41,8 +41,8 @@ export function Atmosphere() {
               left: e.left,
               width: e.size,
               height: e.size,
-              backgroundImage: "radial-gradient(circle, #ffd59a, #ff8a3d 60%, transparent 70%)",
-              boxShadow: "0 0 8px 2px rgb(255 138 61 / 0.55)",
+              backgroundImage: "radial-gradient(circle, #ffb3a8, #b0102a 60%, transparent 70%)",
+              boxShadow: "0 0 8px 2px rgb(229 56 59 / 0.55)",
               animation: `ember-rise ${e.duration}s linear ${e.delay}s infinite`,
               "--drift": e.drift,
               "--ember-opacity": e.opacity,

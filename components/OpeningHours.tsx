@@ -34,38 +34,34 @@ export function OpeningHours() {
   const isOpen = !!today && now!.time >= today.open && now!.time < today.close;
 
   return (
-    <div
-      className="glass relative overflow-hidden rounded-3xl p-6"
-      // Darker than the default glass so the rows stay readable over bright lanterns.
-      style={{ background: "linear-gradient(135deg, rgb(22 14 9 / 0.9), rgb(10 7 5 / 0.82))" }}
-    >
-      <span className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-amber-glow to-transparent" />
+    <div className="glass relative overflow-hidden rounded-lg p-6 sm:p-7">
+      <span className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-crimson to-transparent" />
       <div className="flex items-center justify-between gap-3">
-        <p className="font-mono text-[11px] tracking-[0.3em] text-amber-glow uppercase">{t.hours.title}</p>
+        <p className="font-label text-xs font-bold tracking-[0.3em] text-crimson uppercase">{t.hours.title}</p>
         {today && (
           <span
-            className={`flex items-center gap-2 rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-[0.15em] uppercase ${
-              isOpen ? "border-teal-glow/40 text-teal-glow" : "border-white/15 text-cream/60"
+            className={`flex items-center gap-2 rounded-full border px-3 py-1 font-label text-[11px] font-bold tracking-[0.15em] uppercase ${
+              isOpen ? "border-blush/50 bg-blush/10 text-blush" : "border-white/20 text-cream/70"
             }`}
           >
-            <span className={`size-1.5 rounded-full ${isOpen ? "bg-teal-glow shadow-[0_0_8px_var(--color-teal-glow)]" : "bg-cream/40"}`} />
+            <span className={`size-2 rounded-full ${isOpen ? "bg-blush shadow-[0_0_8px_var(--color-blush)]" : "bg-cream/50"}`} />
             {isOpen ? t.hours.openNow : t.hours.closedNow}
           </span>
         )}
       </div>
 
-      <ul className="mt-5 space-y-1">
+      <ul className="mt-5">
         {site.openingHours.map((h) => {
           const isToday = now?.day === h.day;
           return (
             <li
               key={h.day}
-              className={`flex items-center justify-between rounded-xl px-3 py-2 text-sm transition-colors ${
-                isToday ? "bg-amber-glow/10 text-cream shadow-[inset_0_0_0_1px_rgb(242_180_90/0.35)]" : "text-cream/75"
+              className={`flex items-center justify-between rounded-sm px-3 py-2.5 text-base transition-colors ${
+                isToday ? "bg-crimson font-bold text-white shadow-[0_8px_24px_-10px_rgb(229_56_59/0.8)]" : "border-b border-white/[0.06] text-cream/85 last:border-b-0"
               }`}
             >
-              <span className={isToday ? "font-medium text-amber-glow" : ""}>{t.hours.days[h.day - 1]}</span>
-              <span className="font-mono text-[13px] tabular-nums">
+              <span>{t.hours.days[h.day - 1]}</span>
+              <span className="font-label text-[15px] font-semibold tabular-nums">
                 {h.open} – {h.close}
               </span>
             </li>
@@ -73,8 +69,8 @@ export function OpeningHours() {
         })}
       </ul>
 
-      <p className="mt-4 border-t border-white/10 pt-4 text-xs leading-relaxed text-teal-glow/80">
-        * {t.hours.lunchNote} {site.lunchHours}
+      <p className="mt-4 border-t border-white/10 pt-4 text-sm leading-relaxed text-cream/70">
+        <span className="text-crimson">*</span> {t.hours.lunchNote} <span className="font-semibold text-cream">{site.lunchHours}</span>
       </p>
     </div>
   );

@@ -4,5 +4,5 @@ out
 next-env.d.ts
 *.tsbuildinfo
 
-# Raw source frames (74 MB). The site uses the optimised copies in public/frames.
+# Raw source frames (74 MB), used by scripts/make-sample-albums.mjs.
 screens/

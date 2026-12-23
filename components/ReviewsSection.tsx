@@ -4,6 +4,7 @@ import { ElfsightReviews } from "./ElfsightReviews";
 import { useLanguage } from "./LanguageProvider";
 import { reviews } from "./reviews";
 import { site } from "./site";
+import { SectionHeading } from "./SectionHeading";
 
 function Stars({ rating, size = 18 }: { rating: number; size?: number }) {
   const star = (
@@ -19,7 +20,7 @@ function Stars({ rating, size = 18 }: { rating: number; size?: number }) {
     <span className="relative inline-flex" role="img" aria-label={`${rating} / 5`}>
       <span className="flex text-white/15">{Array.from({ length: 5 }, (_, i) => <span key={i}>{star}</span>)}</span>
       <span
-        className="absolute inset-0 flex overflow-hidden text-amber-glow drop-shadow-[0_0_6px_rgb(242_180_90/0.7)]"
+        className="absolute inset-0 flex overflow-hidden text-crimson drop-shadow-[0_0_6px_rgb(229_53_56/0.7)]"
         style={{ width: `${(rating / 5) * 100}%` }}
       >
         {Array.from({ length: 5 }, (_, i) => (
@@ -48,19 +49,13 @@ export function ReviewsSection() {
   const ratingText = rating.toLocaleString(lang === "sv" ? "sv-SE" : "en-GB", { minimumFractionDigits: 1 });
 
   return (
-    <section id="reviews" className="relative px-4 pt-16 pb-16 sm:px-12">
+    <section id="reviews" className="relative px-4 py-24 sm:px-12 lg:py-32">
 
       <div className="mx-auto max-w-6xl">
-        <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.3em] text-amber-glow uppercase">
-          <span className="size-1.5 rounded-full bg-amber-glow [animation:pulse-dot_2.4s_ease-in-out_infinite]" />
-          {t.reviews.kicker}
-        </p>
-        <h2 className="mt-4 font-display text-4xl leading-[1.05] font-bold tracking-tight text-cream sm:text-6xl">
-          {t.reviews.title} <span className="text-glow font-serif text-[1.12em] font-semibold italic">{t.reviews.accent}</span>
-        </h2>
+        <SectionHeading kicker={t.reviews.kicker} title={t.reviews.title} accent={t.reviews.accent} />
 
-        <div className="glass relative mt-10 flex flex-col gap-8 overflow-hidden rounded-3xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
-          <span className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-amber-glow to-transparent" />
+        <div className="glass relative mt-10 flex flex-col gap-8 overflow-hidden rounded-lg p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+          <span className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-crimson to-transparent" />
           <div className="flex items-center gap-6">
             <span className="font-display text-7xl leading-none font-extrabold text-cream sm:text-8xl">{ratingText}</span>
             <div className="space-y-2">
@@ -76,7 +71,7 @@ export function ReviewsSection() {
               href={reviewsUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-amber-glow/40 px-5 py-3 font-mono text-xs tracking-[0.2em] text-amber-glow uppercase transition hover:bg-amber-glow hover:text-charcoal"
+              className="btn btn-outline"
             >
               {t.reviews.read} →
             </a>
@@ -84,7 +79,7 @@ export function ReviewsSection() {
               href={reviewsUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-full bg-amber-glow px-5 py-3 font-mono text-xs font-medium tracking-[0.2em] text-charcoal uppercase shadow-[0_0_24px_-4px_rgb(242_180_90/0.8)] transition hover:bg-cream"
+              className="btn btn-primary"
             >
               {t.reviews.write} ★
             </a>
@@ -98,13 +93,13 @@ export function ReviewsSection() {
           reviews.length > 0 && (
             <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {reviews.map((r, i) => (
-                <li key={i} className="glass flex flex-col gap-4 rounded-3xl p-6">
+                <li key={i} className="glass flex flex-col gap-4 rounded-lg p-6">
                   <div className="flex items-center justify-between">
                     <Stars rating={r.rating} size={16} />
                     <GoogleMark />
                   </div>
                   <blockquote className="flex-1 font-serif text-xl leading-snug text-cream/90 italic">“{r.text}”</blockquote>
-                  <p className="font-mono text-[11px] tracking-[0.2em] text-cream/55 uppercase">
+                  <p className="font-label text-[11px] tracking-[0.2em] text-cream/55 uppercase">
                     {r.author}
                     {r.date && <span className="text-cream/35"> · {r.date}</span>}
                   </p>

@@ -12,7 +12,7 @@ export function LanguageToggle() {
   const { lang, setLang } = useLanguage();
 
   return (
-    <div className="flex rounded-full border border-white/10 bg-black/30 p-1 font-mono text-xs">
+    <div className="flex rounded-full border border-white/10 bg-black/30 p-1 font-label text-xs">
       {options.map((o) => (
         <button
           key={o.value}
@@ -21,7 +21,7 @@ export function LanguageToggle() {
           aria-pressed={lang === o.value}
           className={`min-w-9 rounded-full px-2.5 py-2 tracking-widest sm:min-w-10 sm:px-3 transition-colors duration-300 ${
             lang === o.value
-              ? "bg-amber-glow text-charcoal shadow-[0_0_18px_-2px_rgb(242_180_90/0.8)]"
+              ? "bg-crimson text-ink shadow-[0_0_18px_-2px_rgb(229_53_56/0.8)]"
               : "text-cream/60 hover:text-cream"
           }`}
         >

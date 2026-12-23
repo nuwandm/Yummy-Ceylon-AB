@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { LanguageProvider } from "@/components/LanguageProvider";
-import { asset } from "@/lib/asset";
+import { HoverEffects } from "@/components/HoverEffects";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 // Dark browser chrome on mobile, edge-to-edge under the notch (the header pads for the safe area).
 export const viewport: Viewport = {
-  themeColor: "#0c0907",
+  themeColor: "#0a0607",
   colorScheme: "dark",
   viewportFit: "cover",
 };
@@ -24,12 +24,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&family=Nunito:wght@400;500;600;700&display=swap"
         />
-        <link rel="preload" as="image" href={asset("/frames/frame-001.webp")} />
       </head>
       <body>
         <LanguageProvider>{children}</LanguageProvider>
+        <HoverEffects />
       </body>
     </html>
   );

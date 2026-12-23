@@ -6,9 +6,11 @@ import { LanguageToggle } from "./LanguageToggle";
 import { useLanguage } from "./LanguageProvider";
 import { site, telHref } from "./site";
 
+// Solid full-width bar that slims down once the page is scrolled.
 export function Header() {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const links = [
     { href: "/menu/", label: t.nav.menu },
@@ -26,50 +28,69 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-40 px-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8 sm:pt-6">
-      <div className="glass glass-solid mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-full py-2 pr-2 pl-4 sm:gap-4 sm:pl-5">
-        <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3" onClick={() => setOpen(false)}>
+    <header
+      className={`fixed inset-x-0 top-0 z-40 border-b bg-ink pt-[env(safe-area-inset-top)] transition-[border-color,box-shadow] duration-500 ${
+        scrolled || open ? "border-crimson/20 shadow-[0_12px_40px_-20px_rgb(0_0_0/0.9)]" : "border-white/5"
+      }`}
+    >
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 transition-[height] duration-500 sm:px-8 ${
+          scrolled ? "h-16" : "h-20 lg:h-24"
+        }`}
+      >
+        <Link href="/" className="group flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
           {/* Logo mark: lantern ring with a glowing core. */}
-          <span className="relative grid size-7 shrink-0 place-items-center rounded-full border border-amber-glow/50">
-            <span className="size-2 rounded-full bg-amber-glow shadow-[0_0_12px_3px_rgb(242_180_90/0.7)]" />
+          <span className="relative grid size-9 shrink-0 place-items-center rounded-full border border-crimson/50 transition-transform duration-700 group-hover:rotate-180">
+            <span className="size-2.5 rotate-45 bg-crimson shadow-[0_0_12px_3px_rgb(229_56_59/0.6)]" />
           </span>
-          <span className="font-display text-xs font-bold tracking-[0.14em] whitespace-nowrap min-[380px]:text-[13px] min-[380px]:tracking-[0.18em] text-cream uppercase sm:text-base sm:tracking-[0.28em]">
-            Yummy <span className="text-amber-glow">Ceylon</span>
+          <span className="flex flex-col leading-none">
+            <span className="font-display text-lg font-bold whitespace-nowrap text-cream sm:text-xl">
+              Yummy <span className="text-crimson">Ceylon</span>
+            </span>
+            <span className="mt-1 hidden font-label text-[9px] font-bold tracking-[0.35em] text-cream/45 uppercase min-[400px]:block">
+              Restaurant · Göteborg
+            </span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
           {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="rounded-full px-3 py-2 font-mono text-[11px] tracking-[0.2em] text-cream/70 uppercase transition hover:bg-white/5 hover:text-amber-glow"
-            >
+            <Link key={l.href} href={l.href} className="nav-link font-label text-[12px] font-bold tracking-[0.22em] text-cream/75 uppercase">
               {l.label}
             </Link>
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-3">
           {site.phone && (
             <a
               href={telHref(site.phone)}
-              className="hidden items-center gap-2 rounded-full border border-amber-glow/40 px-4 py-2 font-mono text-[11px] tracking-[0.2em] text-amber-glow uppercase transition hover:bg-amber-glow hover:text-charcoal sm:inline-flex"
+              className="nav-link hidden font-label text-[12px] font-bold tracking-[0.22em] text-cream/75 uppercase xl:inline"
             >
-              ☎ {t.nav.call}
+              ☎ {site.phone}
             </a>
           )}
           {/* On the narrowest phones the toggle moves into the menu so the name fits. */}
           <div className="hidden min-[360px]:block">
             <LanguageToggle />
           </div>
+          <Link href="/#book" className="btn btn-primary hidden sm:inline-flex">
+            {t.hero.book}
+          </Link>
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-label={open ? t.nav.close : t.nav.open}
-            className="grid size-10 place-items-center rounded-full border border-white/15 text-cream transition active:scale-95 lg:hidden"
+            className="grid size-10 place-items-center border border-white/15 text-cream transition hover:border-crimson active:scale-95 lg:hidden"
           >
             <span className="relative block h-3 w-4">
               <span className={`absolute left-0 h-px w-4 bg-current transition ${open ? "top-1.5 rotate-45" : "top-0"}`} />
@@ -81,34 +102,33 @@ export function Header() {
       </div>
 
       {open && (
-        <nav
-          aria-label="Main"
-          className="glass glass-solid mx-auto mt-2 flex max-w-6xl flex-col rounded-3xl p-3 lg:hidden"
-        >
+        <nav aria-label="Main" className="border-t border-white/5 bg-ink px-4 pt-2 pb-6 lg:hidden">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="rounded-2xl px-4 py-3 font-mono text-xs tracking-[0.2em] text-cream/85 uppercase transition hover:bg-white/5 hover:text-amber-glow"
+              className="flex items-center justify-between border-b border-white/5 py-4 font-display text-2xl font-bold text-cream transition hover:pl-2 hover:text-crimson"
             >
               {l.label}
+              <span className="text-base text-crimson">→</span>
             </Link>
           ))}
-          <div className="mt-2 w-fit px-2 min-[360px]:hidden">
-            <LanguageToggle />
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <div className="min-[360px]:hidden">
+              <LanguageToggle />
+            </div>
+            <Link href="/#book" onClick={() => setOpen(false)} className="btn btn-primary flex-1">
+              {t.hero.book}
+            </Link>
+            {site.phone && (
+              <a href={telHref(site.phone)} className="btn btn-outline flex-1">
+                ☎ {t.nav.call}
+              </a>
+            )}
           </div>
-          {site.phone && (
-            <a
-              href={telHref(site.phone)}
-              className="mt-2 rounded-full bg-amber-glow px-4 py-3 text-center font-mono text-xs font-medium tracking-[0.2em] text-charcoal uppercase"
-            >
-              ☎ {t.nav.call} · {site.phone}
-            </a>
-          )}
         </nav>
       )}
     </header>
   );
 }
-

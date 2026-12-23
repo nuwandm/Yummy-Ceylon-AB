@@ -1,19 +1,15 @@
-import frames from "./frames.json";
-import { asset } from "@/lib/asset";
-
-// Dark wash over the mask-wall frame so content stays readable; shared with the home page's
-// post-sequence dim layer so every page has the same backdrop.
-export const BACKDROP_DIM =
-  "radial-gradient(ellipse at 50% 35%, rgb(12 9 7 / 0.55), rgb(12 9 7 / 0.85) 70%), linear-gradient(rgb(12 9 7 / 0.35), rgb(12 9 7 / 0.35))";
-
-const LAST_FRAME = asset(`/frames/frame-${String(frames.count).padStart(3, "0")}.webp`);
-
-/** Fixed background for pages without the scroll sequence: the last walk-in frame, dimmed. */
+// Fixed background for every page: warm black with slow-breathing red glows.
 export function Backdrop() {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
-      <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${LAST_FRAME})` }} />
-      <div className="absolute inset-0" style={{ background: BACKDROP_DIM }} />
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-ink">
+      <div
+        className="absolute -top-[20%] -left-[15%] size-[70vmax] rounded-full [animation:glow-drift_18s_ease-in-out_infinite_alternate]"
+        style={{ background: "radial-gradient(circle, rgb(176 16 42 / 0.35), transparent 60%)" }}
+      />
+      <div
+        className="absolute -right-[20%] -bottom-[25%] size-[65vmax] rounded-full [animation:glow-drift_22s_ease-in-out_infinite_alternate-reverse]"
+        style={{ background: "radial-gradient(circle, rgb(229 56 59 / 0.22), transparent 60%)" }}
+      />
     </div>
   );
 }

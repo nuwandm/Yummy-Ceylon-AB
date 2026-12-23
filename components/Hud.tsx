@@ -31,7 +31,7 @@ export function Hud() {
     <div aria-hidden="true" className="fixed inset-x-0 top-0 z-50 h-px bg-white/5">
       <div
         ref={barRef}
-        className="h-full origin-left scale-x-0 bg-gradient-to-r from-ember via-amber-glow to-teal-glow shadow-[0_0_10px_rgb(242_180_90/0.8)]"
+        className="h-full origin-left scale-x-0 bg-gradient-to-r from-ruby via-crimson to-blush shadow-[0_0_10px_rgb(229_53_56/0.8)]"
       />
     </div>
   );

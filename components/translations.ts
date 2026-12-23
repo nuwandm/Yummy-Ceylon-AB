@@ -2,10 +2,24 @@ export type Lang = "en" | "sv";
 
 export const translations = {
   en: {
-    scroll: "Scroll to step inside",
+    hero: {
+      book: "Book a table",
+      menu: "View the menu",
+      lunch: "Lunch buffet",
+      badge: "Sri Lankan · Swedish · Göteborg · ",
+    },
+    footer: {
+      tagline: "Island flavours, Swedish warmth.",
+      visit: "Visit",
+      hours: "Hours",
+      contact: "Contact",
+      follow: "Follow",
+      top: "Back to top",
+      rights: "All rights reserved.",
+    },
     scenes: [
       {
-        kicker: "Sri Lankan & Swedish · Göteborg",
+        kicker: "Sri Lankan · Göteborg",
         title: "Welcome to",
         accent: "Yummy Ceylon",
         text: "Sri Lankan and Swedish delicacies under the same roof. Traditional island dishes, warm hospitality and quality ingredients.",
@@ -29,8 +43,17 @@ export const translations = {
         text: "Book the restaurant for private gatherings, or let us cater your next celebration with a menu made for you.",
       },
     ],
-    lunch: { adults: "Adults", kids: "Kids 6–12", withDrink: "with soft drink" },
-    visit: { address: "Address", hours: "Open", days: "Mon – Sat", email: "Email" },
+    lunch: {
+      adults: "Adults",
+      kids: "Kids 6–12",
+      withDrink: "with soft drink",
+    },
+    visit: {
+      address: "Address",
+      hours: "Open",
+      days: "Mon – Sat",
+      email: "Email",
+    },
     nav: {
       menu: "Menu",
       gallery: "Gallery",
@@ -49,7 +72,8 @@ export const translations = {
       buffetTitle: "Weekday lunch buffet",
       buffetDays: "Mon – Fri",
       vegetarian: "Vegetarian",
-      allergens: "Allergies or special diets? Ask our staff. We're happy to tell you what's in every dish.",
+      allergens:
+        "Allergies or special diets? Ask our staff. We're happy to tell you what's in every dish.",
       priceNote: "Ask us for current prices.",
       cta: "Book a table",
       viewMenu: "View the menu",
@@ -58,8 +82,13 @@ export const translations = {
       kicker: "Book & enquire",
       title: "Save",
       accent: "your seat",
-      intro: "Book a table, plan catering for your celebration or reserve the whole restaurant for a private event. We'll get back to you as soon as we can.",
-      types: { table: "Table booking", catering: "Catering", event: "Private event" },
+      intro:
+        "Book a table, plan catering for your celebration or reserve the whole restaurant for a private event. We'll get back to you as soon as we can.",
+      types: {
+        table: "Table booking",
+        catering: "Catering",
+        event: "Private event",
+      },
       name: "Name",
       email: "Email",
       phone: "Phone",
@@ -70,22 +99,33 @@ export const translations = {
       messagePlaceholder: "Allergies, occasion, menu wishes…",
       submit: "Send request",
       sending: "Sending…",
-      success: "Thank you! Your request has been sent. We'll reply by email soon.",
-      mailtoSuccess: "Your email app has opened with the request. Just press send.",
+      success:
+        "Thank you! Your request has been sent. We'll reply by email soon.",
+      mailtoSuccess:
+        "Your email app has opened with the request. Just press send.",
       error: "Something went wrong. Please email us instead.",
       required: "Required",
       callTitle: "Prefer to talk?",
       callText: "Call us during opening hours.",
       emailText: "Or email us anytime.",
       takeawayTitle: "Takeaway & delivery",
-      takeawayText: "Eating at home? Order takeaway at the counter or get in touch.",
+      takeawayText:
+        "Eating at home? Order takeaway at the counter or get in touch.",
       orderOn: "Order on",
     },
     hours: {
       title: "Opening hours",
       openNow: "Open now",
       closedNow: "Closed now",
-      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      days: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+      ],
       lunchNote: "Weekday lunch buffet served",
     },
     gallery: {
@@ -116,10 +156,23 @@ export const translations = {
       directions: "Get directions",
       iframeTitle: "Map showing Yummy Ceylon in Göteborg",
     },
-    loading: "Loading",
   },
   sv: {
-    scroll: "Scrolla för att kliva in",
+    hero: {
+      book: "Boka bord",
+      menu: "Se menyn",
+      lunch: "Lunchbuffé",
+      badge: "Sri Lanka · Sverige · Göteborg · ",
+    },
+    footer: {
+      tagline: "Öns smaker, svensk värme.",
+      visit: "Besök",
+      hours: "Öppettider",
+      contact: "Kontakt",
+      follow: "Följ oss",
+      top: "Till toppen",
+      rights: "Alla rättigheter förbehållna.",
+    },
     scenes: [
       {
         kicker: "Lankesiskt & svenskt · Göteborg",
@@ -147,7 +200,12 @@ export const translations = {
       },
     ],
     lunch: { adults: "Vuxna", kids: "Barn 6–12", withDrink: "med läsk" },
-    visit: { address: "Adress", hours: "Öppet", days: "Mån – lör", email: "E-post" },
+    visit: {
+      address: "Adress",
+      hours: "Öppet",
+      days: "Mån – lör",
+      email: "E-post",
+    },
     nav: {
       menu: "Meny",
       gallery: "Galleri",
@@ -166,7 +224,8 @@ export const translations = {
       buffetTitle: "Lunchbuffé på vardagar",
       buffetDays: "Mån – fre",
       vegetarian: "Vegetarisk",
-      allergens: "Allergier eller specialkost? Fråga personalen, vi berättar gärna vad varje rätt innehåller.",
+      allergens:
+        "Allergier eller specialkost? Fråga personalen, vi berättar gärna vad varje rätt innehåller.",
       priceNote: "Fråga oss om aktuella priser.",
       cta: "Boka bord",
       viewMenu: "Se menyn",
@@ -175,8 +234,13 @@ export const translations = {
       kicker: "Boka & fråga",
       title: "Säkra",
       accent: "din plats",
-      intro: "Boka bord, planera catering till ditt firande eller hyr hela restaurangen för en privat tillställning. Vi återkommer så snart vi kan.",
-      types: { table: "Bordsbokning", catering: "Catering", event: "Privat tillställning" },
+      intro:
+        "Boka bord, planera catering till ditt firande eller hyr hela restaurangen för en privat tillställning. Vi återkommer så snart vi kan.",
+      types: {
+        table: "Bordsbokning",
+        catering: "Catering",
+        event: "Privat tillställning",
+      },
       name: "Namn",
       email: "E-post",
       phone: "Telefon",
@@ -188,21 +252,31 @@ export const translations = {
       submit: "Skicka förfrågan",
       sending: "Skickar…",
       success: "Tack! Din förfrågan är skickad. Vi svarar snart via e-post.",
-      mailtoSuccess: "Ditt e-postprogram har öppnats med förfrågan. Tryck bara på skicka.",
+      mailtoSuccess:
+        "Ditt e-postprogram har öppnats med förfrågan. Tryck bara på skicka.",
       error: "Något gick fel. Mejla oss gärna i stället.",
       required: "Obligatoriskt",
       callTitle: "Vill du hellre prata?",
       callText: "Ring oss under öppettiderna.",
       emailText: "Eller mejla oss när som helst.",
       takeawayTitle: "Avhämtning & leverans",
-      takeawayText: "Vill du äta hemma? Beställ avhämtning i kassan eller hör av dig.",
+      takeawayText:
+        "Vill du äta hemma? Beställ avhämtning i kassan eller hör av dig.",
       orderOn: "Beställ via",
     },
     hours: {
       title: "Öppettider",
       openNow: "Öppet nu",
       closedNow: "Stängt nu",
-      days: ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"],
+      days: [
+        "Måndag",
+        "Tisdag",
+        "Onsdag",
+        "Torsdag",
+        "Fredag",
+        "Lördag",
+        "Söndag",
+      ],
       lunchNote: "Lunchbuffé serveras vardagar",
     },
     gallery: {
@@ -233,6 +307,5 @@ export const translations = {
       directions: "Visa vägbeskrivning",
       iframeTitle: "Karta som visar Yummy Ceylon i Göteborg",
     },
-    loading: "Laddar",
   },
 } as const;
