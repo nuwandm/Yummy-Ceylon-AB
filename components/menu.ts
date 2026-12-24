@@ -6,6 +6,10 @@ export type Dish = {
   description: { en: string; sv: string };
   price?: number;
   vegetarian?: boolean;
+  /** Photo of the dish (path in /public, e.g. "/dishes/kottu.webp"); follows the mouse on hover. */
+  image?: string;
+  /** Heat, 1–3 chillies. Leave out until the kitchen confirms it. */
+  spice?: 1 | 2 | 3;
 };
 
 export type MenuCategory = {

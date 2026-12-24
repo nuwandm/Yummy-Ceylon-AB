@@ -9,6 +9,8 @@ export const site = {
   email: "info@yummyceylon.se",
   // Owner to fill in, e.g. "031-123 45 67". Empty = all call buttons stay hidden.
   phone: "",
+  // WhatsApp number with country code, e.g. "+46 70 123 45 67". Empty = the floating chat button stays hidden.
+  whatsapp: "+46 73 930 07 33",
   // Booking / catering form. With a free Web3Forms access key (web3forms.com) messages are sent
   // straight to the owner's inbox; empty = the form opens the visitor's email app instead.
   web3formsKey: "",
@@ -19,6 +21,11 @@ export const site = {
     { label: "Wolt", url: "" },
     { label: "Uber Eats", url: "" },
   ],
+  // Opening-screen media. Put files in /public and give their paths, e.g. "/video/hero.mp4".
+  // heroVideo: a short silent loop (5–10 s, MP4, under ~4 MB) shown in the arch instead of the photo.
+  // cutouts: up to 3 dish photos with the background removed (transparent PNG/WebP) that float around it.
+  heroVideo: "",
+  cutouts: [] as string[],
   hours: "11:00 – 19:00",
   // Per weekday, 1 = Monday … 7 = Sunday. Days not listed aren't shown.
   openingHours: [

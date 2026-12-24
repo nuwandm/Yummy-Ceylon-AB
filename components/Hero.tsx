@@ -1,22 +1,53 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { asset } from "@/lib/asset";
 import { useLanguage } from "./LanguageProvider";
+import { CountUp } from "./CountUp";
 import { site } from "./site";
 
 const HERO_IMAGE = "/albums/avurudu-2026/01.webp";
 
+// Where the (optional) floating dish cut-outs sit around the arch.
+const CUTOUT_SPOTS = ["-top-10 -right-8 w-40 sm:-right-16 sm:w-48", "top-1/2 -right-10 w-28 sm:-right-20 sm:w-36", "-bottom-14 right-1/3 w-32 sm:w-40"];
+
+// Layers move up to `px` pixels against the mouse; JS writes --px/--py (−1…1) onto the figure.
+const depth = (px: number) => ({ "--depth": px }) as React.CSSProperties;
+
 // Opening screen: serif headline and booking CTAs beside an arch-framed photo of the dining room.
 export function Hero() {
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
+  const figureRef = useRef<HTMLElement>(null);
+
+  // Mouse depth: frame, seal and cut-outs shift by different amounts, so the arch reads as layered 3D.
+  useEffect(() => {
+    const figure = figureRef.current;
+    const section = figure?.closest("section");
+    if (!figure || !section || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let rafId = 0;
+    const onMove = (e: PointerEvent) => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        figure.style.setProperty("--px", ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
+        figure.style.setProperty("--py", ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
+      });
+    };
+    const onLeave = () => (figure.style.setProperty("--px", "0"), figure.style.setProperty("--py", "0"));
+    section.addEventListener("pointermove", onMove);
+    section.addEventListener("pointerleave", onLeave);
+    return () => {
+      cancelAnimationFrame(rafId);
+      section.removeEventListener("pointermove", onMove);
+      section.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
   const scene = t.scenes[0];
-  const rating = site.google.rating.toLocaleString(lang === "sv" ? "sv-SE" : "en-GB", { minimumFractionDigits: 1 });
 
   return (
     <section className="px-4 pt-32 pb-20 sm:px-12 lg:pt-40 lg:pb-28">
       <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-        <div className="reveal text-center lg:text-left">
+        <div data-reveal="stagger" className="text-center lg:text-left">
           <p className="ornament font-label text-[11px] font-bold tracking-[0.35em] text-crimson uppercase lg:justify-start lg:before:hidden">
             {scene.kicker}
           </p>
@@ -24,7 +55,7 @@ export function Hero() {
             {scene.title}
             <span className="text-glow mt-1 block font-script text-[1.15em] font-bold">{scene.accent}</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-cream/70 lg:mx-0">{scene.text}</p>
+          <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-cream/85 lg:mx-0">{scene.text}</p>
 
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
             <Link href="/#book" className="btn btn-primary">
@@ -38,47 +69,80 @@ export function Hero() {
           {/* Social proof and hours at a glance. */}
           <dl className="mt-12 flex justify-center divide-x divide-white/10 border-t border-white/10 pt-6 lg:justify-start">
             <div className="pr-6 sm:pr-8">
-              <dt className="font-label text-[10px] font-bold tracking-[0.25em] text-cream/45 uppercase">Google</dt>
+              <dt className="font-label text-[11px] font-bold tracking-[0.25em] text-cream/85 uppercase">Google</dt>
               <dd className="mt-1 font-display text-2xl font-bold text-cream">
-                {rating} <span className="text-base text-crimson">★</span>
+                <CountUp value={site.google.rating} decimals={1} /> <span className="text-base text-crimson">★</span>
               </dd>
             </div>
             <div className="px-6 sm:px-8">
-              <dt className="font-label text-[10px] font-bold tracking-[0.25em] text-cream/45 uppercase">{t.visit.hours}</dt>
+              <dt className="font-label text-[11px] font-bold tracking-[0.25em] text-cream/85 uppercase">{t.visit.hours}</dt>
               <dd className="mt-1 font-display text-2xl font-bold text-cream">{site.hours.replace(/:00/g, "")}</dd>
             </div>
             <div className="pl-6 sm:pl-8">
-              <dt className="font-label text-[10px] font-bold tracking-[0.25em] text-cream/45 uppercase">{t.hero.lunch}</dt>
+              <dt className="font-label text-[11px] font-bold tracking-[0.25em] text-cream/85 uppercase">{t.hero.lunch}</dt>
               <dd className="mt-1 font-display text-2xl font-bold text-cream">
-                {site.buffet.adult} <span className="text-base text-cream/50">kr</span>
+                <CountUp value={site.buffet.adult} /> <span className="text-base text-cream/80">kr</span>
               </dd>
             </div>
           </dl>
         </div>
 
-        <figure className="reveal relative mx-auto w-full max-w-[26rem] [animation-delay:150ms]">
-          {/* Offset hairline frame behind the arch. */}
-          <span aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-full border border-crimson/40" />
-          <div data-tilt className="group relative aspect-[4/5] overflow-hidden rounded-t-full border border-white/10">
-            <img
-              src={asset(HERO_IMAGE)}
-              alt=""
-              fetchPriority="high"
-              className="size-full object-cover transition duration-1000 ease-out group-hover:scale-105"
-            />
+        <figure ref={figureRef} data-reveal="right" style={{ "--d": "200ms" } as React.CSSProperties} className="relative mx-auto w-full max-w-[26rem]">
+          {/* Offset hairline frame behind the arch; drifts further than the arch as the mouse moves (depth). */}
+          <div aria-hidden="true" className="depth absolute inset-0" style={depth(-14)}>
+            <span className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-full border border-crimson/40" />
+          </div>
+          <div data-tilt data-reveal="clip" style={{ "--d": "350ms" } as React.CSSProperties} className="group relative aspect-[4/5] overflow-hidden rounded-t-full border border-white/10">
+            {site.heroVideo ? (
+              <video
+                src={asset(site.heroVideo)}
+                poster={asset(HERO_IMAGE)}
+                autoPlay
+                muted
+                loop
+                playsInline
+                aria-hidden="true"
+                className="parallax size-full object-cover"
+              />
+            ) : (
+              // Slow cinematic push-in on the still photo.
+              <div className="kenburns size-full">
+                <img
+                  src={asset(HERO_IMAGE)}
+                  alt=""
+                  fetchPriority="high"
+                  className="parallax size-full object-cover transition duration-1000 ease-out group-hover:scale-105"
+                />
+              </div>
+            )}
             <span className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
           </div>
+          {/* Dish cut-outs floating around the arch, each at its own depth. */}
+          {site.cutouts.slice(0, 3).map((src, i) => (
+            <div key={src} aria-hidden="true" className={`depth pointer-events-none absolute ${CUTOUT_SPOTS[i]}`} style={depth(28 + i * 12)}>
+              <div data-reveal="zoom" style={{ "--d": `${900 + i * 200}ms` } as React.CSSProperties}>
+                <img
+                  src={asset(src)}
+                  alt=""
+                  style={{ animationDelay: `${-i * 2}s` }}
+                  className="float-dish w-full drop-shadow-[0_24px_30px_rgb(0_0_0/0.6)]"
+                />
+              </div>
+            </div>
+          ))}
           {/* Slowly rotating seal. */}
-          <div className="absolute -bottom-8 -left-6 grid size-32 place-items-center rounded-full border border-crimson/30 bg-ink sm:-left-10">
-            <svg viewBox="0 0 100 100" className="absolute inset-0 size-full [animation:seal-spin_24s_linear_infinite]" aria-hidden="true">
-              <defs>
-                <path id="seal" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
-              </defs>
-              <text className="fill-cream/70 font-label text-[8.5px] font-bold tracking-[0.22em] uppercase">
-                <textPath href="#seal">{t.hero.badge}</textPath>
-              </text>
-            </svg>
-            <span className="font-script text-4xl text-crimson">✦</span>
+          <div className="depth absolute -bottom-8 -left-6 sm:-left-10" style={depth(22)}>
+            <div data-reveal="zoom" style={{ "--d": "1100ms" } as React.CSSProperties} className="relative grid size-32 place-items-center rounded-full border border-crimson/30 bg-ink">
+              <svg viewBox="0 0 100 100" className="absolute inset-0 size-full [animation:seal-spin_24s_linear_infinite]" aria-hidden="true">
+                <defs>
+                  <path id="seal" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
+                </defs>
+                <text className="fill-cream/70 font-label text-[8.5px] font-bold tracking-[0.22em] uppercase">
+                  <textPath href="#seal">{t.hero.badge}</textPath>
+                </text>
+              </svg>
+              <span className="font-script text-4xl text-crimson">✦</span>
+            </div>
           </div>
         </figure>
       </div>

@@ -9,8 +9,8 @@ type RequestType = "table" | "catering" | "event";
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
 const field =
-  "w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-cream placeholder:text-cream/35 outline-none transition focus:border-crimson/60 focus:shadow-[0_0_0_3px_rgb(229_53_56/0.15)]";
-const label = "mb-1.5 block font-label text-[10px] tracking-[0.25em] text-cream/55 uppercase";
+  "w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-cream placeholder:text-cream/85 outline-none transition focus:border-crimson/60 focus:shadow-[0_0_0_3px_rgb(229_53_56/0.15)]";
+const label = "mb-1.5 block font-label text-[11px] tracking-[0.25em] text-cream/80 uppercase";
 
 // Booking / catering / private-event enquiry. Static site, so it either posts to Web3Forms
 // (when site.web3formsKey is set) or opens the visitor's email app with everything filled in.
@@ -67,7 +67,7 @@ export function BookingSection() {
         <SectionHeading kicker={t.book.kicker} title={t.book.title} accent={t.book.accent} intro={t.book.intro} />
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_340px]">
-          <form onSubmit={onSubmit} className="glass no-lift relative overflow-hidden rounded-lg p-6 sm:p-8">
+          <form data-reveal="left" onSubmit={onSubmit} className="glass no-lift relative overflow-hidden rounded-lg p-6 sm:p-8">
             <span className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-crimson to-transparent" />
 
             <div role="radiogroup" className="flex flex-wrap gap-2">
@@ -81,7 +81,7 @@ export function BookingSection() {
                   className={`rounded-full px-4 py-2 font-label text-[11px] tracking-[0.2em] uppercase transition ${
                     type === key
                       ? "bg-crimson text-ink shadow-[0_0_18px_-2px_rgb(229_53_56/0.8)]"
-                      : "border border-white/15 text-cream/70 hover:text-cream"
+                      : "border border-white/15 text-cream/85 hover:text-cream"
                   }`}
                 >
                   {t.book.types[key]}
@@ -143,18 +143,18 @@ export function BookingSection() {
             </div>
           </form>
 
-          <div className="flex flex-col gap-6">
+          <div data-reveal="stagger" className="flex flex-col gap-6">
             <div className="glass rounded-lg p-6">
               <p className="font-label text-[11px] tracking-[0.3em] text-crimson uppercase">{t.book.callTitle}</p>
               {site.phone && (
                 <>
-                  <p className="mt-3 text-sm text-cream/65">{t.book.callText}</p>
+                  <p className="mt-3 text-sm text-cream/80">{t.book.callText}</p>
                   <a href={telHref(site.phone)} className="mt-1 block font-display text-2xl font-bold text-cream hover:text-crimson">
                     {site.phone}
                   </a>
                 </>
               )}
-              <p className="mt-3 text-sm text-cream/65">{t.book.emailText}</p>
+              <p className="mt-3 text-sm text-cream/80">{t.book.emailText}</p>
               <a href={`mailto:${site.email}`} className="link-underline mt-1 inline-block text-lg text-cream hover:text-crimson">
                 {site.email}
               </a>
@@ -163,7 +163,7 @@ export function BookingSection() {
             {(site.takeaway || delivery.length > 0) && (
               <div className="glass rounded-lg p-6">
                 <p className="font-label text-[11px] tracking-[0.3em] text-crimson uppercase">{t.book.takeawayTitle}</p>
-                {site.takeaway && <p className="mt-3 text-sm leading-relaxed text-cream/70">{t.book.takeawayText}</p>}
+                {site.takeaway && <p className="mt-3 text-sm leading-relaxed text-cream/85">{t.book.takeawayText}</p>}
                 {delivery.length > 0 && (
                   <div className="mt-4 flex flex-wrap gap-2">
                     {delivery.map((d) => (

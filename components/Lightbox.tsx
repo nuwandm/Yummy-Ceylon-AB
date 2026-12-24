@@ -52,7 +52,7 @@ export function Lightbox({ photos, index, onChange }: LightboxProps) {
           alt={photo.alt}
           className="max-h-[78vh] w-auto rounded-md border border-white/10 shadow-[0_0_80px_-20px_rgb(229_53_56/0.5)]"
         />
-        <figcaption className="mt-4 flex items-center justify-between gap-4 font-label text-xs tracking-[0.2em] text-cream/75 uppercase">
+        <figcaption className="mt-4 flex items-center justify-between gap-4 font-label text-xs tracking-[0.2em] text-cream/85 uppercase">
           <span>
             <span className="text-crimson">
               {pad(index + 1)}/{pad(photos.length)}

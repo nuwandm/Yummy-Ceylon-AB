@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { HopText } from "./HopText";
 import { LanguageToggle } from "./LanguageToggle";
 import { useLanguage } from "./LanguageProvider";
 import { site, telHref } from "./site";
@@ -11,6 +13,7 @@ export function Header() {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
 
   const links = [
     { href: "/menu/", label: t.nav.menu },
@@ -19,6 +22,16 @@ export function Header() {
     { href: "/#book", label: t.nav.book },
     { href: "/#find-us", label: t.nav.findUs },
   ];
+
+  // Already on the home page, the logo link would do nothing: glide back to the top instead (and drop any #hash).
+  const goHome = (e: React.MouseEvent) => {
+    setOpen(false);
+    if (pathname !== "/") return;
+    e.preventDefault();
+    const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+    if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+  };
 
   // Close the mobile menu with Esc.
   useEffect(() => {
@@ -46,7 +59,7 @@ export function Header() {
           scrolled ? "h-16" : "h-20 lg:h-24"
         }`}
       >
-        <Link href="/" className="group flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
+        <Link href="/" className="group flex min-w-0 items-center gap-3" onClick={goHome}>
           {/* Logo mark: lantern ring with a glowing core. */}
           <span className="relative grid size-9 shrink-0 place-items-center rounded-full border border-crimson/50 transition-transform duration-700 group-hover:rotate-180">
             <span className="size-2.5 rotate-45 bg-crimson shadow-[0_0_12px_3px_rgb(229_56_59/0.6)]" />
@@ -55,7 +68,7 @@ export function Header() {
             <span className="font-display text-lg font-bold whitespace-nowrap text-cream sm:text-xl">
               Yummy <span className="text-crimson">Ceylon</span>
             </span>
-            <span className="mt-1 hidden font-label text-[9px] font-bold tracking-[0.35em] text-cream/45 uppercase min-[400px]:block">
+            <span className="mt-1 hidden font-label text-[11px] font-bold tracking-[0.35em] text-cream/85 uppercase min-[400px]:block">
               Restaurant · Göteborg
             </span>
           </span>
@@ -63,8 +76,8 @@ export function Header() {
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="nav-link font-label text-[12px] font-bold tracking-[0.22em] text-cream/75 uppercase">
-              {l.label}
+            <Link key={l.href} href={l.href} className="nav-link font-label text-[12px] font-bold tracking-[0.22em] text-cream/85 uppercase">
+              <HopText>{l.label}</HopText>
             </Link>
           ))}
         </nav>
@@ -73,7 +86,7 @@ export function Header() {
           {site.phone && (
             <a
               href={telHref(site.phone)}
-              className="nav-link hidden font-label text-[12px] font-bold tracking-[0.22em] text-cream/75 uppercase xl:inline"
+              className="nav-link hidden font-label text-[12px] font-bold tracking-[0.22em] text-cream/85 uppercase xl:inline"
             >
               ☎ {site.phone}
             </a>

@@ -15,7 +15,7 @@ export function MapSection() {
         <SectionHeading kicker={t.map.kicker} title={t.map.title} accent={t.map.accent} />
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_340px]">
-          <div className="glass no-lift relative overflow-hidden rounded-lg p-1.5">
+          <div data-reveal="clip" className="glass no-lift relative overflow-hidden rounded-lg p-1.5">
             <span className="absolute inset-x-6 top-0 z-10 h-px bg-gradient-to-r from-transparent via-crimson to-transparent" />
             <iframe
               title={t.map.iframeTitle}
@@ -29,22 +29,22 @@ export function MapSection() {
             />
           </div>
 
-          <div className="glass flex flex-col gap-5 rounded-lg p-6">
+          <div data-reveal="right" className="glass flex flex-col gap-5 rounded-lg p-6">
             <div>
-              <p className="font-label text-[10px] tracking-[0.25em] text-cream/55 uppercase">{t.visit.address}</p>
+              <p className="font-label text-[11px] tracking-[0.25em] text-cream/80 uppercase">{t.visit.address}</p>
               <p className="mt-1 text-lg text-cream">{site.address}</p>
             </div>
             <div>
-              <p className="font-label text-[10px] tracking-[0.25em] text-cream/55 uppercase">{t.visit.hours}</p>
+              <p className="font-label text-[11px] tracking-[0.25em] text-cream/80 uppercase">{t.visit.hours}</p>
               <p className="mt-1 text-cream">
                 {t.visit.days} · {site.hours}
               </p>
-              <p className="mt-1 text-sm text-blush/80">
+              <p className="mt-1 text-sm text-blush">
                 {t.map.lunch} · {site.lunchHours}
               </p>
             </div>
             <div>
-              <p className="font-label text-[10px] tracking-[0.25em] text-cream/55 uppercase">{t.visit.email}</p>
+              <p className="font-label text-[11px] tracking-[0.25em] text-cream/80 uppercase">{t.visit.email}</p>
               <a href={`mailto:${site.email}`} className="mt-1 block text-cream hover:text-crimson">
                 {site.email}
               </a>

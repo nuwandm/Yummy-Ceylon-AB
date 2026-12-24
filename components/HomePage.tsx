@@ -8,7 +8,9 @@ import { Hero } from "@/components/Hero";
 import { Hud } from "@/components/Hud";
 import { useLanguage } from "@/components/LanguageProvider";
 import { Marquee } from "@/components/Marquee";
+import { PageTransition } from "@/components/PageTransition";
 import { Scene } from "@/components/Scene";
+import { CountUp } from "@/components/CountUp";
 import { site } from "@/components/site";
 import type { Album } from "@/lib/album-types";
 import Link from "next/link";
@@ -19,7 +21,7 @@ import { OpeningHours } from "@/components/OpeningHours";
 import { ReviewsSection } from "@/components/ReviewsSection";
 
 const tile = "tile rounded-sm border border-white/10 bg-white/[0.03] p-4";
-const tileLabel = "font-label text-[10px] font-bold tracking-[0.25em] text-cream/50 uppercase";
+const tileLabel = "font-label text-[11px] font-bold tracking-[0.25em] text-cream/80 uppercase";
 
 export function HomePage({ albums }: { albums: Album[] }) {
   const { t } = useLanguage();
@@ -48,10 +50,10 @@ export function HomePage({ albums }: { albums: Album[] }) {
             <div key={row.label} className={tile}>
               <dt className={tileLabel}>{row.label}</dt>
               <dd className="mt-1 font-display text-3xl font-bold text-cream">
-                {row.price}
-                <span className="ml-1 text-sm font-medium text-cream/60">kr</span>
+                <CountUp value={row.price} />
+                <span className="ml-1 text-sm font-medium text-cream/80">kr</span>
               </dd>
-              <dd className="mt-1 text-xs text-blush/80">
+              <dd className="mt-1 text-xs text-blush">
                 {row.drink} kr {t.lunch.withDrink}
               </dd>
             </div>
@@ -61,10 +63,10 @@ export function HomePage({ albums }: { albums: Album[] }) {
     },
     {
       image: "/albums/opening-night/01.webp",
-      below: <OpeningHours />,
+      below: <OpeningHours compact />,
       extra: (
-        <div className="mx-auto mt-8 max-w-md space-y-4 lg:mx-0">
-          <dl className="grid gap-3 text-sm">
+        <div className="mx-auto mt-8 max-w-md space-y-4 lg:mx-0 lg:max-w-none">
+          <dl className="grid gap-3 text-sm sm:grid-cols-2">
             <div className={tile}>
               <dt className={tileLabel}>{t.visit.address}</dt>
               <dd className="mt-1">
@@ -89,7 +91,7 @@ export function HomePage({ albums }: { albums: Album[] }) {
                 href={s.url}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-white/15 px-4 py-2 font-label text-[11px] font-bold tracking-[0.2em] text-cream/75 uppercase transition hover:border-crimson hover:text-crimson"
+                className="rounded-full border border-white/15 px-4 py-2 font-label text-[11px] font-bold tracking-[0.2em] text-cream/85 uppercase transition hover:border-crimson hover:text-crimson"
               >
                 {s.label}
               </a>
@@ -107,23 +109,25 @@ export function HomePage({ albums }: { albums: Album[] }) {
       <Header />
       <Hud />
 
-      <main>
-        <Hero />
-        <Marquee />
-        {scenes.map((scene, i) => {
-          const { extra, ...chapter } = chapters[i];
-          return (
-            <Scene key={i} index={i} total={scenes.length} {...scene} {...chapter}>
-              {extra}
-            </Scene>
-          );
-        })}
-        <GallerySection albums={albums} />
-        <ReviewsSection />
-        <BookingSection />
-        <MapSection />
-      </main>
-      <Footer />
+      <PageTransition>
+        <main>
+          <Hero />
+          <Marquee />
+          {scenes.map((scene, i) => {
+            const { extra, ...chapter } = chapters[i];
+            return (
+              <Scene key={i} {...scene} {...chapter}>
+                {extra}
+              </Scene>
+            );
+          })}
+          <GallerySection albums={albums} />
+          <ReviewsSection />
+          <BookingSection />
+          <MapSection />
+        </main>
+        <Footer />
+      </PageTransition>
     </>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { CountUp } from "./CountUp";
 import { ElfsightReviews } from "./ElfsightReviews";
 import { useLanguage } from "./LanguageProvider";
 import { reviews } from "./reviews";
@@ -46,7 +47,6 @@ export function ReviewsSection() {
   const { t, lang } = useLanguage();
   const { rating, count, reviewsUrl } = site.google;
   const elfsightId = site.elfsight[lang] || site.elfsight[lang === "en" ? "sv" : "en"];
-  const ratingText = rating.toLocaleString(lang === "sv" ? "sv-SE" : "en-GB", { minimumFractionDigits: 1 });
 
   return (
     <section id="reviews" className="relative px-4 py-24 sm:px-12 lg:py-32">
@@ -54,13 +54,15 @@ export function ReviewsSection() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading kicker={t.reviews.kicker} title={t.reviews.title} accent={t.reviews.accent} />
 
-        <div className="glass relative mt-10 flex flex-col gap-8 overflow-hidden rounded-lg p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+        <div data-reveal="up" className="glass relative mt-10 flex flex-col gap-8 overflow-hidden rounded-lg p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
           <span className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-crimson to-transparent" />
           <div className="flex items-center gap-6">
-            <span className="font-display text-7xl leading-none font-extrabold text-cream sm:text-8xl">{ratingText}</span>
+            <span className="font-display text-7xl leading-none font-extrabold text-cream sm:text-8xl">
+              <CountUp value={rating} decimals={1} />
+            </span>
             <div className="space-y-2">
               <Stars rating={rating} size={22} />
-              <p className="flex items-center gap-2 text-sm text-cream/70">
+              <p className="flex items-center gap-2 text-sm text-cream/85">
                 <GoogleMark />
                 {count} {t.reviews.count}
               </p>
@@ -86,29 +88,38 @@ export function ReviewsSection() {
           </div>
         </div>
 
-        {elfsightId ? (
+        {elfsightId && (
           // Live Google reviews via Elfsight, restyled to the site theme.
-          <ElfsightReviews widgetId={elfsightId} />
-        ) : (
-          reviews.length > 0 && (
-            <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {reviews.map((r, i) => (
-                <li key={i} className="glass flex flex-col gap-4 rounded-lg p-6">
-                  <div className="flex items-center justify-between">
-                    <Stars rating={r.rating} size={16} />
-                    <GoogleMark />
-                  </div>
-                  <blockquote className="flex-1 font-serif text-xl leading-snug text-cream/90 italic">“{r.text}”</blockquote>
-                  <p className="font-label text-[11px] tracking-[0.2em] text-cream/55 uppercase">
-                    {r.author}
-                    {r.date && <span className="text-cream/35"> · {r.date}</span>}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          )
+          <div data-reveal="up" style={{ "--d": "200ms" } as React.CSSProperties}>
+            <ElfsightReviews widgetId={elfsightId} />
+          </div>
         )}
       </div>
+
+      {reviews.length > 0 && (
+        // Quotes gliding past in an endless ribbon (pauses on hover). The second copy is only for the loop.
+        <div data-reveal="blur" className="marquee mt-12 overflow-hidden mask-[linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+          <div className="marquee-track flex w-max">
+            {[0, 1].map((copy) => (
+              <ul key={copy} aria-hidden={copy === 1 || undefined} className="flex shrink-0 gap-6 pr-6">
+                {reviews.map((r, i) => (
+                  <li key={i} className="glass flex w-88 shrink-0 flex-col gap-4 rounded-lg p-6">
+                    <div className="flex items-center justify-between">
+                      <Stars rating={r.rating} size={16} />
+                      <GoogleMark />
+                    </div>
+                    <blockquote className="line-clamp-4 flex-1 font-display text-lg leading-snug text-cream/90 italic">“{r.text}”</blockquote>
+                    <p className="font-label text-[11px] font-bold tracking-[0.2em] text-cream/85 uppercase">
+                      {r.author}
+                      {r.date && <span> · {r.date}</span>}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

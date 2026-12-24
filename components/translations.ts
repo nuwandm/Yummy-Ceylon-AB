@@ -17,6 +17,14 @@ export const translations = {
       top: "Back to top",
       rights: "All rights reserved.",
     },
+    whatsapp: {
+      label: "Chat with us",
+      greeting: "Hi there! 👋",
+      text: "Questions about the menu, a table or catering? Message us on WhatsApp.",
+      start: "Start chat",
+      message: "Hi Yummy Ceylon! I have a question:",
+      close: "Close",
+    },
     scenes: [
       {
         kicker: "Sri Lankan · Göteborg",
@@ -72,6 +80,7 @@ export const translations = {
       buffetTitle: "Weekday lunch buffet",
       buffetDays: "Mon – Fri",
       vegetarian: "Vegetarian",
+      spice: "Spice level",
       allergens:
         "Allergies or special diets? Ask our staff. We're happy to tell you what's in every dish.",
       priceNote: "Ask us for current prices.",
@@ -136,6 +145,8 @@ export const translations = {
       view: "View album",
       back: "All albums",
       empty: "No albums yet. Check back soon.",
+      more: "More on Instagram",
+      moreText: "New photos from every event.",
       prev: "Previous image",
       next: "Next image",
       close: "Close",
@@ -172,6 +183,14 @@ export const translations = {
       follow: "Följ oss",
       top: "Till toppen",
       rights: "Alla rättigheter förbehållna.",
+    },
+    whatsapp: {
+      label: "Chatta med oss",
+      greeting: "Hej! 👋",
+      text: "Frågor om menyn, bordsbokning eller catering? Skriv till oss på WhatsApp.",
+      start: "Starta chatt",
+      message: "Hej Yummy Ceylon! Jag har en fråga:",
+      close: "Stäng",
     },
     scenes: [
       {
@@ -224,6 +243,7 @@ export const translations = {
       buffetTitle: "Lunchbuffé på vardagar",
       buffetDays: "Mån – fre",
       vegetarian: "Vegetarisk",
+      spice: "Styrka",
       allergens:
         "Allergier eller specialkost? Fråga personalen, vi berättar gärna vad varje rätt innehåller.",
       priceNote: "Fråga oss om aktuella priser.",
@@ -287,6 +307,8 @@ export const translations = {
       view: "Visa album",
       back: "Alla album",
       empty: "Inga album ännu. Titta in snart igen.",
+      more: "Mer på Instagram",
+      moreText: "Nya bilder från varje evenemang.",
       prev: "Föregående bild",
       next: "Nästa bild",
       close: "Stäng",
