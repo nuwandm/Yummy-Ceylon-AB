@@ -5,7 +5,18 @@ import { useLanguage } from "./LanguageProvider";
 
 // A number that counts up from zero the first time it scrolls into view. The final value is rendered
 // up front, so it reads correctly without JavaScript, for screen readers and with reduced motion.
-export function CountUp({ value, decimals = 0, duration = 1600 }: { value: number; decimals?: number; duration?: number }) {
+// `delay` (ms) lets the count wait for an entrance animation, so it plays while visible.
+export function CountUp({
+  value,
+  decimals = 0,
+  duration = 1600,
+  delay = 0,
+}: {
+  value: number;
+  decimals?: number;
+  duration?: number;
+  delay?: number;
+}) {
   const { lang } = useLanguage();
   const ref = useRef<HTMLSpanElement>(null);
   const format = (n: number) =>
@@ -22,7 +33,7 @@ export function CountUp({ value, decimals = 0, duration = 1600 }: { value: numbe
       if (!entry.isIntersecting) return;
       io.disconnect();
       el.textContent = format(0);
-      holdId = window.setTimeout(() => (rafId = requestAnimationFrame(run)), hold());
+      holdId = window.setTimeout(() => (rafId = requestAnimationFrame(run)), hold() + delay);
     });
     const run = (start: number) => {
       const step = (now: number) => {
@@ -41,8 +52,18 @@ export function CountUp({ value, decimals = 0, duration = 1600 }: { value: numbe
       el.textContent = format(value);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value, decimals, duration, lang]);
+  }, [value, decimals, duration, delay, lang]);
 
+  // Reserve the final width (right-aligned) so neighbours like "kr" don't shift while digits are added.
+  const digits = format(value).replace(/\D/g, "").length;
+  const minWidth = `${digits + (decimals ? 0.3 : 0)}ch`;
   // Set as innerHTML (a plain formatted number) so React doesn't track the text node the effect rewrites.
-  return <span ref={ref} className="tabular-nums" dangerouslySetInnerHTML={{ __html: format(value) }} />;
+  return (
+    <span
+      ref={ref}
+      className="inline-block text-right tabular-nums"
+      style={{ minWidth }}
+      dangerouslySetInnerHTML={{ __html: format(value) }}
+    />
+  );
 }

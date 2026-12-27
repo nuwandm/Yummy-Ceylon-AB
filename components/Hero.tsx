@@ -12,6 +12,9 @@ const HERO_IMAGE = "/albums/avurudu-2026/01.webp";
 // Where the (optional) floating dish cut-outs sit around the arch.
 const CUTOUT_SPOTS = ["-top-10 -right-8 w-40 sm:-right-16 sm:w-48", "top-1/2 -right-10 w-28 sm:-right-20 sm:w-36", "-bottom-14 right-1/3 w-32 sm:w-40"];
 
+// "11:00 – 19:00" → 11 and 19, so the hours stat can count up too.
+const [opensAt, closesAt] = site.hours.split("–").map((h) => parseInt(h));
+
 // Layers move up to `px` pixels against the mouse; JS writes --px/--py (−1…1) onto the figure.
 const depth = (px: number) => ({ "--depth": px }) as React.CSSProperties;
 
@@ -66,22 +69,24 @@ export function Hero() {
             </Link>
           </div>
 
-          {/* Social proof and hours at a glance. */}
+          {/* Social proof and hours at a glance. Each stat rises in turn, then its numbers count up. */}
           <dl className="mt-12 flex justify-center divide-x divide-white/10 border-t border-white/10 pt-6 lg:justify-start">
-            <div className="pr-6 sm:pr-8">
+            <div data-reveal="up" style={{ "--d": "500ms" } as React.CSSProperties} className="pr-6 sm:pr-8">
               <dt className="font-label text-[11px] font-bold tracking-[0.25em] text-cream/85 uppercase">Google</dt>
               <dd className="mt-1 font-display text-2xl font-bold text-cream">
-                <CountUp value={site.google.rating} decimals={1} /> <span className="text-base text-crimson">★</span>
+                <CountUp value={site.google.rating} decimals={1} delay={650} /> <span className="text-base text-crimson">★</span>
               </dd>
             </div>
-            <div className="px-6 sm:px-8">
+            <div data-reveal="up" style={{ "--d": "650ms" } as React.CSSProperties} className="px-6 sm:px-8">
               <dt className="font-label text-[11px] font-bold tracking-[0.25em] text-cream/85 uppercase">{t.visit.hours}</dt>
-              <dd className="mt-1 font-display text-2xl font-bold text-cream">{site.hours.replace(/:00/g, "")}</dd>
+              <dd className="mt-1 font-display text-2xl font-bold text-cream">
+                <CountUp value={opensAt} delay={800} /> – <CountUp value={closesAt} delay={800} />
+              </dd>
             </div>
-            <div className="pl-6 sm:pl-8">
+            <div data-reveal="up" style={{ "--d": "800ms" } as React.CSSProperties} className="pl-6 sm:pl-8">
               <dt className="font-label text-[11px] font-bold tracking-[0.25em] text-cream/85 uppercase">{t.hero.lunch}</dt>
               <dd className="mt-1 font-display text-2xl font-bold text-cream">
-                <CountUp value={site.buffet.adult} /> <span className="text-base text-cream/80">kr</span>
+                <CountUp value={site.buffet.adult} delay={950} /> <span className="text-base text-cream/80">kr</span>
               </dd>
             </div>
           </dl>
